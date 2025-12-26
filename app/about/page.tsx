@@ -8,7 +8,7 @@ export default function About() {
   return (
     <main className="min-h-screen pb-20">
       <Navbar />
-      <section className="container mx-auto px-4 py-24">
+      <section className="container mx-auto px-4 pt-6 pb-24 md:pt-12">
         <div className="max-w-5xl mx-auto">
           <div className="rounded-4xl border border-border/60 bg-white/90 p-10 shadow-[0_30px_80px_rgba(45,32,15,0.12)]">
             <div className="space-y-4">

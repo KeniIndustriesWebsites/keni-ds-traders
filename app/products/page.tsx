@@ -12,7 +12,7 @@ export default function Products() {
   return (
     <main className="min-h-screen pb-20">
       <Navbar />
-      <section className="container mx-auto px-4 py-24">
+      <section className="container mx-auto px-4 pt-6 pb-24 md:pt-12">
         <div className="mb-16 rounded-4xl border border-border/60 bg-white/95 p-10 shadow-[0_30px_80px_rgba(45,32,15,0.12)] backdrop-blur-xl">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="space-y-4 max-w-3xl">

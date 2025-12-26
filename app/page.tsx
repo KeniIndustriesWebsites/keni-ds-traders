@@ -14,7 +14,7 @@ export default function Home() {
     <main className="min-h-screen pb-20">
       <Navbar />
 
-      <section className="container mx-auto px-4 pt-16">
+      <section className="container mx-auto px-4 pt-8 md:pt-12">
         <div className="relative overflow-hidden rounded-[36px] border border-border/50 bg-white/95 p-10 shadow-[0_20px_80px_rgba(45,32,15,0.12)] backdrop-blur-xl dark:bg-black/60">
           <div className="absolute inset-0 -z-10">
             <div className="absolute -top-16 -right-20 h-72 w-72 rounded-full bg-primary/20 blur-3xl" />

@@ -9,7 +9,7 @@ export default function Contact() {
   return (
     <main className="min-h-screen pb-20">
       <Navbar />
-      <section className="container mx-auto px-4 py-24">
+      <section className="container mx-auto px-4 pt-6 pb-24 md:pt-12">
         <div className="max-w-4xl mx-auto text-center mb-16">
           <div className="inline-flex items-center gap-2 rounded-full bg-secondary/40 px-3 py-1 text-xs font-semibold text-secondary-foreground mb-6">
             Contact
