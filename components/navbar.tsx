@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import Image from "next/image"
 import { Menu } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -18,8 +19,9 @@ export function Navbar() {
     <header className="sticky top-0 z-50 border-b border-border/60 bg-background/85 backdrop-blur-xl dark:bg-background/60">
       <div className="container mx-auto px-4 py-4">
         <nav className="flex items-center justify-between rounded-full border border-border/70 bg-card/90 px-6 py-3 shadow-lg shadow-black/5 dark:bg-card/50">
-          <Link href="/" className="text-lg font-semibold tracking-tight">
-            DS Traders
+          <Link href="/" className="flex items-center gap-2">
+            <Image src="/logo.png" alt="DS Traders" width={32} height={32} className="rounded" />
+            <span className="text-lg font-semibold tracking-tight hidden sm:inline">DS Traders</span>
           </Link>
 
           <div className="hidden md:flex items-center gap-6 text-sm font-medium">
@@ -53,8 +55,9 @@ export function Navbar() {
               </SheetTrigger>
               <SheetContent side="right" className="border-border/70 bg-card/95 p-6">
                 <div className="space-y-6">
-                  <Link href="/" className="text-lg font-semibold">
-                    DS Traders
+                  <Link href="/" className="flex items-center gap-2">
+                    <Image src="/logo.png" alt="DS Traders" width={32} height={32} className="rounded" />
+                    <span className="text-lg font-semibold">DS Traders</span>
                   </Link>
                   <div className="flex flex-col gap-4 text-sm font-medium">
                     {navLinks.map(({ href, label }) => (
