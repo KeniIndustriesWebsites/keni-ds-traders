@@ -21,7 +21,7 @@ export function Navbar() {
         <nav className="flex items-center justify-between rounded-full border border-border/70 bg-card/90 px-6 py-3 shadow-lg shadow-black/5 dark:bg-card/50">
           <Link href="/" className="flex items-center gap-2">
             <Image src="/logo.png" alt="DS Traders" width={32} height={32} className="rounded" />
-            <span className="text-lg font-semibold tracking-tight hidden sm:inline">DS Traders</span>
+            <span className="text-lg font-semibold tracking-tight sm:inline">DS Traders</span>
           </Link>
 
           <div className="hidden md:flex items-center gap-6 text-sm font-medium">
@@ -57,7 +57,7 @@ export function Navbar() {
                 <div className="space-y-6">
                   <Link href="/" className="flex items-center gap-2">
                     <Image src="/logo.png" alt="DS Traders" width={32} height={32} className="rounded" />
-                    <span className="text-lg font-semibold">DS Traders</span>
+                    <span className="text-lg font-semibold md:hidden">DS Traders</span>
                   </Link>
                   <div className="flex flex-col gap-4 text-sm font-medium">
                     {navLinks.map(({ href, label }) => (
