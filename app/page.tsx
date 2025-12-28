@@ -30,8 +30,7 @@ export default function Home() {
                   Provider of die casting & forging machinery
                 </h1>
                 <p className="text-lg text-foreground/70">
-                  We partner with forging and die casting teams to shortlist, import, and commission machinery—combining
-                  domain expertise with transparent documentation.
+                  Metal working machine provider and supplier
                 </p>
               </div>
               <div className="flex flex-col sm:flex-row gap-3">
