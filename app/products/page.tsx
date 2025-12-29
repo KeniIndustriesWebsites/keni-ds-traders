@@ -1,14 +1,33 @@
+"use client"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
+import {
+  Select,
+  SelectTrigger,
+  SelectValue,
+  SelectContent,
+  SelectItem,
+} from "@/components/ui/select"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import Link from "next/link"
+
 import { products } from "@/lib/products"
+import { useState } from "react"
+
 
 const CATEGORY_ORDER = ["Forging", "Die Casting", "Ancillary", "Spares & Tooling"] as const
+const CATEGORY_OPTIONS = ["All", ...CATEGORY_ORDER]
+
 
 export default function Products() {
+  const [selectedCategory, setSelectedCategory] = useState<string>("All")
+  const filteredProducts =
+    selectedCategory === "All"
+      ? products
+      : products.filter((p) => p.category === selectedCategory)
+
   return (
     <main className="min-h-screen pb-20">
       <Navbar />
@@ -45,76 +64,82 @@ export default function Products() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-12">
-          {CATEGORY_ORDER.map((category) => {
-            const items = products.filter((p) => p.category === category)
-            if (items.length === 0) return null
+        <div className="flex items-center gap-4 mb-8">
+          <label htmlFor="category-select" className="text-sm font-medium text-foreground/80">
+            Filter by category:
+          </label>
+          <Select value={selectedCategory} onValueChange={setSelectedCategory}>
+            <SelectTrigger id="category-select" className="min-w-[180px]">
+              <SelectValue placeholder="Select category" />
+            </SelectTrigger>
+            <SelectContent>
+              {CATEGORY_OPTIONS.map((cat) => (
+                <SelectItem key={cat} value={cat}>
+                  {cat}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
 
-            return (
-              <div key={category} className="space-y-6">
-                <div className="flex items-center gap-3">
-                  <Badge variant="secondary" className="rounded-full">
-                    {category}
-                  </Badge>
-                  <p className="text-sm text-foreground/60">{items.length} items</p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {filteredProducts.length === 0 ? (
+            <div className="col-span-full text-center text-foreground/60 py-12">
+              No products found for this category.
+            </div>
+          ) : (
+            filteredProducts.map((p) => (
+              <Card key={p.id} className="rounded-3xl border-white/60 bg-white/80 shadow-lg">
+                <div className="px-6 pt-6">
+                  {p.image ? (
+                    <div className="h-[300px] overflow-hidden rounded-2xl border border-border/60 bg-muted/50">
+                      <img
+                        src={p.image}
+                        alt={`${p.title} image`}
+                        className="h-full w-full object-contain"
+                      />
+                    </div>
+                  ) : (
+                    <div className="aspect-video rounded-2xl border border-dashed border-border/70 bg-muted/40 flex items-center justify-center text-xs text-muted-foreground">
+                      Image placeholder
+                    </div>
+                  )}
                 </div>
+                <CardHeader className="space-y-3 pt-4">
+                  <CardTitle className="text-xl font-semibold">{p.title}</CardTitle>
+                  <p className="text-sm text-foreground/70 leading-relaxed">{p.summary}</p>
+                </CardHeader>
+                <CardContent className="space-y-5">
+                  <div className="space-y-2">
+                    <p className="text-xs font-medium text-foreground/60">Highlights</p>
+                    <ul className="space-y-2">
+                      {p.highlights.map((h) => (
+                        <li key={h} className="flex items-center gap-2 text-sm">
+                          <span className="w-1.5 h-1.5 rounded-full bg-primary" />
+                          {h}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                  {items.map((p) => (
-                    <Card key={p.id} className="rounded-3xl border-white/60 bg-white/80 shadow-lg">
-                      <div className="px-6 pt-6">
-                        {p.image ? (
-                          <div className="h-[300px] overflow-hidden rounded-2xl border border-border/60 bg-muted/50">
-                            <img
-                              src={p.image}
-                              alt={`${p.title} image`}
-                              className="h-full w-full object-contain"
-                            />
-                          </div>
-                        ) : (
-                          <div className="aspect-video rounded-2xl border border-dashed border-border/70 bg-muted/40 flex items-center justify-center text-xs text-muted-foreground">
-                            Image placeholder
-                          </div>
-                        )}
-                      </div>
-                      <CardHeader className="space-y-3 pt-4">
-                        <CardTitle className="text-xl font-semibold">{p.title}</CardTitle>
-                        <p className="text-sm text-foreground/70 leading-relaxed">{p.summary}</p>
-                      </CardHeader>
-                      <CardContent className="space-y-5">
-                        <div className="space-y-2">
-                          <p className="text-xs font-medium text-foreground/60">Highlights</p>
-                          <ul className="space-y-2">
-                            {p.highlights.map((h) => (
-                              <li key={h} className="flex items-center gap-2 text-sm">
-                                <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-                                {h}
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
+                  <div className="space-y-2">
+                    <p className="text-xs font-medium text-foreground/60">Typical use cases</p>
+                    <div className="flex flex-wrap gap-2">
+                      {p.typicalUseCases.slice(0, 3).map((u) => (
+                        <Badge key={u} variant="outline" className="rounded-full border-primary/30 bg-primary/5 text-primary">
+                          {u}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
 
-                        <div className="space-y-2">
-                          <p className="text-xs font-medium text-foreground/60">Typical use cases</p>
-                          <div className="flex flex-wrap gap-2">
-                            {p.typicalUseCases.slice(0, 3).map((u) => (
-                              <Badge key={u} variant="outline" className="rounded-full border-primary/30 bg-primary/5 text-primary">
-                                {u}
-                              </Badge>
-                            ))}
-                          </div>
-                        </div>
-
-                        <Button asChild className="rounded-full w-fit bg-primary text-primary-foreground hover:bg-primary/90">
-                          <Link href="/contact">Enquire</Link>
-                        </Button>
-                      </CardContent>
-                    </Card>
-                  ))}
-                </div>
-              </div>
-            )
-          })}
+                  <Button asChild className="rounded-full w-fit bg-primary text-primary-foreground hover:bg-primary/90">
+                    <Link href="/contact">Enquire</Link>
+                  </Button>
+                </CardContent>
+              </Card>
+            ))
+          )}
         </div>
       </section>
       <Footer />

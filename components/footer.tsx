@@ -59,6 +59,9 @@ export function Footer() {
         <div className="mt-14 pt-8 border-t border-border/50 text-xs text-foreground/60 text-center">
           © {new Date().getFullYear()} DS Traders. All rights reserved. Owner: Dawa Singe.
         </div>
+        <div className="mt-4 text-xs text-foreground/60 text-center">
+          <strong>IMPORTANT – LEGAL NOTE:</strong> DS Traders is a trading and supply firm. Product images and descriptions are indicative only. Manufacturing ownership and specifications belong to respective manufacturers.
+        </div>
       </div>
     </footer>
   )

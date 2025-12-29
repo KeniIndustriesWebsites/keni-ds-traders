@@ -14,6 +14,7 @@ export default function Home() {
     <main className="min-h-screen pb-20">
       <Navbar />
 
+      {/* HERO SECTION */}
       <section className="container mx-auto px-4 pt-8 md:pt-12">
         <div className="relative overflow-hidden rounded-[36px] border border-border/50 bg-white/95 p-10 shadow-[0_20px_80px_rgba(45,32,15,0.12)] backdrop-blur-xl dark:bg-black/60">
           <div className="absolute inset-0 -z-10">
@@ -27,32 +28,33 @@ export default function Home() {
               </div>
               <div className="space-y-6">
                 <h1 className="text-4xl md:text-6xl font-semibold leading-tight text-balance">
-                  Provider of die casting & forging machinery
+                  Trusted Trader & Supplier of Industrial Hydraulic Machinery
                 </h1>
                 <p className="text-lg text-foreground/70">
-                  Metal working machine provider and supplier
+                  DS Traders is a professionally managed trading and supply firm specializing in hydraulic presses, forging machinery, die casting support equipment, and industrial ancillary systems. We work with verified manufacturers and OEM suppliers to deliver reliable machinery solutions to Indian and international customers.
+                </p>
+                <p className="text-base text-foreground/80">
+                  <strong>We do not manufacture machines</strong> — we source, supply, and support the right equipment for your application.
                 </p>
               </div>
               <div className="flex flex-col sm:flex-row gap-3">
                 <Button asChild size="lg" className="rounded-full bg-primary text-primary-foreground shadow-lg shadow-primary/30 hover:bg-primary/90">
-                  <Link href="/contact">
-                    Start a project <ArrowUpRight className="ml-2 h-4 w-4" />
-                  </Link>
+                  <Link href="/products">View Product Range</Link>
                 </Button>
                 <Button asChild variant="outline" size="lg" className="rounded-full border-foreground/20 bg-white/60 text-foreground">
-                  <Link href="/products">View catalog</Link>
+                  <Link href="/contact">Contact Us</Link>
                 </Button>
               </div>
               <div className="grid grid-cols-2 gap-6 text-left text-sm">
                 {[
-                  { label: "Forging & die-casting families", value: "12+" },
-                  { label: "Supplier regions covered", value: "4" },
-                  { label: "Avg. lead time guidance", value: "48 hrs" },
-                  { label: "Spares & tooling requests", value: "On demand" },
+                  { label: "Forging & Metal Forming Machinery", value: "Forging Presses, Trimming Presses" },
+                  { label: "Die Casting Support Equipment", value: "Trimming Presses, Automation" },
+                  { label: "Hydraulic Systems & Power Units", value: "Power Packs, Cylinders" },
+                  { label: "Spares, Tooling & Accessories", value: "Dies, Spares, Wear Parts" },
                 ].map((stat) => (
                   <div key={stat.label} className="rounded-2xl border border-border/60 bg-card/80 p-4">
                     <p className="text-xs text-foreground/70">{stat.label}</p>
-                    <p className="text-2xl font-semibold">{stat.value}</p>
+                    <p className="text-base font-semibold">{stat.value}</p>
                   </div>
                 ))}
               </div>

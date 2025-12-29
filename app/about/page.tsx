@@ -17,18 +17,53 @@ export default function About() {
               </div>
               <h1 className="text-4xl md:text-5xl font-semibold">About DS Traders</h1>
               <p className="text-lg text-foreground/70 leading-relaxed">
-                DS Traders is a proprietorship firm in Baijnath, Himachal Pradesh led by <strong className="text-foreground">Dawa Singe</strong>.
-                We plug into forging and die casting programs as the sourcing partner for machinery, auxiliaries, and
-                lifecycle spares—balancing compliance with speed.
+                DS Traders is an IEC-registered trading enterprise and MSME-recognized micro business engaged in the sourcing and supply of industrial hydraulic machinery. Our role is to act as a commercial and technical bridge between end-users and reputed machine manufacturers.
+                <br />
+                We assist customers by understanding application requirements, coordinating with suitable suppliers, and ensuring smooth procurement through documentation, logistics coordination, and delivery support.
               </p>
             </div>
             <div className="mt-6 flex flex-wrap gap-3 text-xs font-semibold text-foreground/70">
-              {["IEC Registered", "MSME Micro Enterprise", "Proprietorship"].map((chip) => (
+              {["IEC Registered", "MSME Micro Enterprise", "Trader & Supplier"].map((chip) => (
                 <Badge key={chip} variant="secondary" className="rounded-full">
                   {chip}
                 </Badge>
               ))}
             </div>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+            <Card className="rounded-3xl border-white/60 bg-white/80 shadow-lg">
+              <CardHeader>
+                <div className="w-12 h-12 bg-primary/5 rounded-2xl flex items-center justify-center">
+                  <Factory className="w-6 h-6 text-primary" />
+                </div>
+                <CardTitle>What We Do</CardTitle>
+              </CardHeader>
+              <CardContent className="text-sm text-foreground/70 leading-relaxed">
+                <ul className="list-disc pl-5 space-y-1">
+                  <li>Source machines from trusted domestic and overseas suppliers</li>
+                  <li>Match machines to customer process requirements</li>
+                  <li>Coordinate commercial terms, documentation, and logistics</li>
+                  <li>Support customers with spares and tooling procurement</li>
+                </ul>
+              </CardContent>
+            </Card>
+            <Card className="rounded-3xl border-white/60 bg-white/80 shadow-lg">
+              <CardHeader>
+                <div className="w-12 h-12 bg-primary/5 rounded-2xl flex items-center justify-center">
+                  <FileText className="w-6 h-6 text-primary" />
+                </div>
+                <CardTitle>What We Do NOT Do</CardTitle>
+              </CardHeader>
+              <CardContent className="text-sm text-foreground/70 leading-relaxed">
+                <ul className="list-disc pl-5 space-y-1">
+                  <li>We do not manufacture machines</li>
+                  <li>We do not claim OEM ownership</li>
+                  <li>We do not provide misleading branding</li>
+                </ul>
+                <div className="mt-2 text-xs text-foreground/60">This transparency allows customers to engage with confidence.</div>
+              </CardContent>
+            </Card>
           </div>
 
           <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
