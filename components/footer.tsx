@@ -51,6 +51,7 @@ export function Footer() {
             <h4 className="text-sm font-semibold text-foreground/90">Contact</h4>
             <ul className="space-y-3 text-sm text-foreground/70">
               <li>tradersds@hotmail.com</li>
+              <li>8091516328</li>
               <li>Baijnath, Kangra, HP, India</li>
             </ul>
           </div>

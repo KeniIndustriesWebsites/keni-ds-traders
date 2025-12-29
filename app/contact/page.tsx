@@ -17,7 +17,11 @@ export default function Contact() {
           <h1 className="text-4xl md:text-5xl font-semibold mb-4">Get in Touch</h1>
           <p className="text-xl text-foreground/70">For product inquiries, technical discussions, or sourcing support, please contact us.</p>
           <div className="mt-4 text-base text-foreground/80 font-medium">DS Traders<br />Trader & Supplier of Industrial Hydraulic Machinery</div>
-          <div className="mt-2 text-sm text-foreground/70">📍 Location: Baijnath, Kangra, Himachal Pradesh, India<br />📧 Email: tradersds@hotmail.com</div>
+          <div className="mt-2 text-sm text-foreground/70">
+            📍 Location: Baijnath, Kangra, Himachal Pradesh, India<br />
+            📧 Email: tradersds@hotmail.com<br />
+            📱 Mobile: 8091516328
+          </div>
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
             <Button asChild className="rounded-full bg-primary text-primary-foreground px-8 hover:bg-primary/90">
               <a href="mailto:tradersds@hotmail.com?subject=Enquiry%20-%20DS%20Traders">Email us</a>
@@ -44,6 +48,8 @@ export default function Contact() {
                     <h3 className="font-bold text-lg">Email</h3>
                     <p className="text-muted-foreground">tradersds@hotmail.com</p>
                     <p className="text-xs text-muted-foreground mt-2">Typical response time: 24–48 hours.</p>
+                    <h3 className="font-bold text-lg mt-4">Mobile</h3>
+                    <p className="text-muted-foreground">8091516328</p>
                   </div>
                 </div>
 
